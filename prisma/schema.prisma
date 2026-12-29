@@ -1,61 +1,141 @@
-generator client { provider = "prisma-client-js" }
-datasource db { provider = "postgresql"; url = env("DATABASE_URL") }
-enum Tier { FREE BUSINESS PREMIUM ENTERPRISE }
-enum VideoType { SHORT LONG }
-enum VideoStatus { DRAFT PROCESSING IN_REVIEW PUBLISHED REMOVED }
-enum EnquiryType { WHATSAPP CALL FORM }
-enum EnquiryStatus { NEW CONTACTED WON LOST }
-model User {
-  id String @id @default(cuid())
-  email String @unique
-  username String @unique
-  displayName String
-  avatarUrl String?
-  city String?; province String?; country String @default("ZA")
-  interests String[] @default([])
-  isCreator Boolean @default(false)
-  businesses Business[] @relation("Owner")
-  videos Video[]
-  enquiries Enquiry[]
-  createdAt DateTime @default(now())
+generator client {
+  provider = "prisma-client-js"
 }
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Tier {
+  FREE
+  BUSINESS
+  PREMIUM
+  ENTERPRISE
+}
+
+enum VideoType {
+  SHORT
+  LONG
+}
+
+enum VideoStatus {
+  DRAFT
+  PROCESSING
+  IN_REVIEW
+  PUBLISHED
+  REMOVED
+}
+
+enum EnquiryType {
+  WHATSAPP
+  CALL
+  FORM
+}
+
+enum EnquiryStatus {
+  NEW
+  CONTACTED
+  WON
+  LOST
+}
+
+model User {
+  id          String     @id @default(cuid())
+  email       String     @unique
+  username    String     @unique
+  displayName String
+  avatarUrl   String?
+  city        String?
+  province    String?
+  country     String     @default("ZA")
+  interests   String[]   @default([])
+  isCreator   Boolean    @default(false)
+  businesses  Business[] @relation("Owner")
+  videos      Video[]
+  enquiries   Enquiry[]
+  createdAt   DateTime   @default(now())
+}
+
 model Business {
-  id String @id @default(cuid())
-  ownerId String; owner User @relation("Owner", fields:[ownerId], references:[id])
-  name String; slug String @unique; category String; description String?
-  logoUrl String?; coverUrl String?
-  city String; province String?; lat Float?; lng Float?
-  phoneE164 String?; whatsappE164 String?; email String?; website String?
-  verified Boolean @default(false); founding Boolean @default(false)
-  tier Tier @default(FREE)
-  videos Video[]; catalogue CatalogueItem[]; enquiries Enquiry[]
-  createdAt DateTime @default(now())
+  id            String          @id @default(cuid())
+  ownerId       String
+  owner         User            @relation("Owner", fields: [ownerId], references: [id])
+  name          String
+  slug          String          @unique
+  category      String
+  description   String?
+  logoUrl       String?
+  coverUrl      String?
+  city          String
+  province      String?
+  lat           Float?
+  lng           Float?
+  phoneE164     String?
+  whatsappE164  String?
+  email         String?
+  website       String?
+  verified      Boolean         @default(false)
+  founding      Boolean         @default(false)
+  tier          Tier            @default(FREE)
+  videos        Video[]
+  catalogue     CatalogueItem[]
+  enquiries     Enquiry[]
+  createdAt     DateTime        @default(now())
+
   @@index([category, city])
 }
+
 model Video {
-  id String @id @default(cuid())
-  ownerId String; owner User @relation(fields:[ownerId], references:[id])
-  businessId String?; business Business? @relation(fields:[businessId], references:[id])
-  type VideoType; title String; description String?; category String
-  hashtags String[] @default([])
-  providerAssetId String?; playbackUrl String?; thumbnailUrl String?
-  durationS Int?; status VideoStatus @default(DRAFT)
-  viewCount Int @default(0); likeCount Int @default(0); commentCount Int @default(0)
-  publishedAt DateTime?; createdAt DateTime @default(now())
+  id              String      @id @default(cuid())
+  ownerId         String
+  owner           User        @relation(fields: [ownerId], references: [id])
+  businessId      String?
+  business        Business?   @relation(fields: [businessId], references: [id])
+  type            VideoType
+  title           String
+  description     String?
+  category        String
+  hashtags        String[]    @default([])
+  providerAssetId String?
+  playbackUrl     String?
+  thumbnailUrl    String?
+  durationS       Int?
+  status          VideoStatus @default(DRAFT)
+  viewCount       Int         @default(0)
+  likeCount       Int         @default(0)
+  commentCount    Int         @default(0)
+  publishedAt     DateTime?
+  createdAt       DateTime    @default(now())
+
   @@index([status, publishedAt])
 }
+
 model CatalogueItem {
-  id String @id @default(cuid())
-  businessId String; business Business @relation(fields:[businessId], references:[id])
-  name String; description String?; priceZarCents Int?; photos String[] @default([])
-  createdAt DateTime @default(now())
+  id            String   @id @default(cuid())
+  businessId    String
+  business      Business @relation(fields: [businessId], references: [id])
+  name          String
+  description   String?
+  priceZarCents Int?
+  photos        String[] @default([])
+  createdAt     DateTime @default(now())
 }
+
 model Enquiry {
-  id String @id @default(cuid())
-  businessId String; business Business @relation(fields:[businessId], references:[id])
-  userId String?; user User? @relation(fields:[userId], references:[id])
-  type EnquiryType; sourceType String; sourceId String?
-  message String?; contactName String?; contactPhone String?
-  status EnquiryStatus @default(NEW); createdAt DateTime @default(now())
+  id           String        @id @default(cuid())
+  businessId   String
+  business     Business      @relation(fields: [businessId], references: [id])
+  userId       String?
+  user         User?         @relation(fields: [userId], references: [id])
+  type         EnquiryType
+  sourceType   String
+  sourceId     String?
+  message      String?
+  contactName  String?
+  contactPhone String?
+  status       EnquiryStatus @default(NEW)
+  createdAt    DateTime      @default(now())
+
   @@index([businessId, createdAt])
 }
