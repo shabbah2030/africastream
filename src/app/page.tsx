@@ -1,11 +1,9 @@
-export default function Home(){
-  return <main style={{padding:"64px 24px",maxWidth:1100,margin:"0 auto"}}>
-    <p style={{color:"#D4AF37",letterSpacing:3,fontWeight:800}}>AFRICA STREAM</p>
-    <h1 style={{fontSize:56,lineHeight:1.05}}>Stream Business. Create. Watch.<br/>Connect. Grow Globally.</h1>
-    <p style={{color:"#c9c4b4",fontSize:20}}>The World Connects Here. Global Business • Media • Entertainment • Connections</p>
-    <div style={{display:"flex",gap:12,marginTop:32}}>
-      <a href="/register" style={{background:"#D4AF37",color:"#101010",padding:"14px 22px",borderRadius:999,fontWeight:800,textDecoration:"none"}}>Create Account — Free</a>
-      <a href="/business" style={{border:"1px solid #176B3A",color:"#F4F1E8",padding:"14px 22px",borderRadius:999,fontWeight:700,textDecoration:"none"}}>For Businesses</a>
-    </div>
-  </main>;
-}
+import Link from "next/link"; import {videos,businesses} from "@/lib/data";
+export default function Home(){return <main style={{maxWidth:1150,margin:"0 auto",padding:"64px 24px"}}>
+<p style={{color:"#D4AF37",letterSpacing:3,fontWeight:800}}>THE WORLD CONNECTS HERE</p>
+<h1 style={{fontSize:58,lineHeight:1.05,margin:"12px 0"}}>Stream Business. Create. Watch.<br/>Connect. Grow Globally.</h1>
+<p style={{color:"#c9c4b4",fontSize:20,maxWidth:720}}>A global business and media network born in Africa. Watch, discover businesses, and connect in two taps.</p>
+<div style={{display:"flex",gap:12,margin:"30px 0 54px"}}><Link href="/feed" style={{background:"#D4AF37",color:"#101010",padding:"14px 24px",borderRadius:999,fontWeight:800,textDecoration:"none"}}>Start Watching</Link><Link href="/business" style={{border:"1px solid #176B3A",color:"#F4F1E8",padding:"14px 24px",borderRadius:999,fontWeight:700,textDecoration:"none"}}>Discover Businesses</Link></div>
+<h2>Trending on Africa Stream</h2><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(300px,1fr))",gap:18}}>{videos.map(v=><article key={v.id} style={{background:"#1a1a1a",border:"1px solid #2c2c2c",borderRadius:18,padding:20}}><p style={{color:"#D4AF37",fontWeight:700}}>{v.category} • {v.views} views</p><h3>{v.title}</h3><p style={{color:"#b8b2a0"}}>{v.creator}</p>{v.businessSlug&&<Link href={`/business/${v.businessSlug}`} style={{color:"#7fd6a4",fontWeight:700}}>View Business →</Link>}</article>)}</div>
+<h2 style={{marginTop:54}}>Featured Businesses</h2><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(300px,1fr))",gap:18}}>{businesses.slice(0,3).map(b=><article key={b.slug} style={{background:"#16241b",border:"1px solid #176B3A",borderRadius:18,padding:20}}><h3>{b.name} {b.verified?"✓":""}</h3><p style={{color:"#c9c4b4"}}>{b.category} • {b.city} • ★ {b.rating}</p><p>{b.description}</p><Link href={`/business/${b.slug}`} style={{color:"#D4AF37",fontWeight:800}}>Connect →</Link></article>)}</div>
+</main>}
