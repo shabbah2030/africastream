@@ -51,6 +51,7 @@ model User {
   country     String     @default("ZA")
   interests   String[]   @default([])
   isCreator   Boolean    @default(false)
+  passwordHash String?
   businesses  Business[] @relation("Owner")
   videos      Video[]
   enquiries   Enquiry[]
@@ -138,4 +139,34 @@ model Enquiry {
   createdAt    DateTime      @default(now())
 
   @@index([businessId, createdAt])
+}
+
+model Follow {
+  id           String   @id @default(cuid())
+  followerId   String
+  followeeType String
+  followeeId   String
+  createdAt    DateTime @default(now())
+
+  @@unique([followerId, followeeType, followeeId])
+}
+
+model Engagement {
+  id        String   @id @default(cuid())
+  userId    String
+  videoId   String
+  type      String
+  createdAt DateTime @default(now())
+
+  @@unique([userId, videoId, type])
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  userId    String
+  videoId   String
+  body      String
+  createdAt DateTime @default(now())
+
+  @@index([videoId, createdAt])
 }
