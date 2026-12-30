@@ -22,5 +22,5 @@ return <html lang="en"><body style={{background:"#101010",color:"#F4F1E8",fontFa
 </div>
 <div style={{maxWidth:1150,margin:"28px auto 0",paddingTop:20,borderTop:"1px solid #222",display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:12,color:"#9a9585"}}>
 <span>© 2026 Africa Stream. All rights reserved.</span>
-<span>Powered by <a href="https://effectiveit.co.za" target="_blank" rel="noopener noreferrer" style={{color:"#D4AF37",fontWeight:800,textDecoration:"none"}}>Effective IT</a></span>
+<a href="https://effectiveit.co.za" target="_blank" rel="noopener noreferrer" style={{background:"#1a1a1a",border:"1px solid #D4AF37",padding:"10px 18px",borderRadius:999,color:"#F4F1E8",textDecoration:"none",fontWeight:700}}>Powered by <span style={{color:"#D4AF37",fontWeight:900}}>Effective IT</span> ↗</a>
 </div></footer><BackToTop/></body></html>}
