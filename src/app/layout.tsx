@@ -5,14 +5,14 @@ const foot:[string,string][]=[["About Us","/about"],["Terms & Conditions","/term
 export default function RootLayout({children}:{children:React.ReactNode}){
 return <html lang="en"><body style={{background:"#101010",color:"#F4F1E8",fontFamily:"Inter,system-ui,sans-serif",margin:0}}>
 <header style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"16px 28px",borderBottom:"1px solid #2a2a2a",position:"sticky",top:0,background:"rgba(16,16,16,.96)",zIndex:10,flexWrap:"wrap",gap:12}}>
-<Link href="/" style={{textDecoration:"none"}}><img src="/logo.png" alt="Africa Stream — The World Connects Here" style={{height:56,width:"auto",display:"block"}} /></Link>
+<Link href="/" style={{textDecoration:"none"}}><img src="/logo.png" alt="Africa Stream — The World Connects Here" style={{height:88,width:"auto",display:"block"}} /></Link>
 <nav style={{display:"flex",gap:16,flexWrap:"wrap"}}>{nav.map(([l,h])=><Link key={h} href={h} style={{color:"#F4F1E8",textDecoration:"none",fontWeight:600,fontSize:15}}>{l}</Link>)}</nav>
 <span style={{display:"flex",gap:10}}><Link href="/login" style={{color:"#F4F1E8",padding:"10px 16px",fontWeight:700,textDecoration:"none"}}>Login</Link>
 <Link href="/register" style={{background:"#D4AF37",color:"#101010",padding:"10px 18px",borderRadius:999,fontWeight:800,textDecoration:"none"}}>Join Free</Link></span>
 </header>{children}
 <footer style={{padding:"44px 28px 30px",borderTop:"1px solid #2a2a2a",background:"#0b0b0b"}}>
 <div style={{maxWidth:1150,margin:"0 auto",display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:28}}>
-<div><img src="/logo.png" alt="Africa Stream" style={{height:64,width:"auto"}} />
+<div><img src="/logo.png" alt="Africa Stream" style={{height:100,width:"auto"}} />
 <p style={{color:"#b8b2a0"}}>The World Connects Here.<br/>Global Business, Media, Entertainment, Connections.</p>
 <p style={{color:"#b8b2a0"}}>Johannesburg, South Africa<br/>africastream.net</p></div>
 <div><p style={{fontWeight:800}}>Company & Legal</p>{foot.map(([l,h])=><p key={h+l} style={{margin:"8px 0"}}><Link href={h} style={{color:"#c9c4b4",textDecoration:"none"}}>{l}</Link></p>)}</div>
