@@ -1,0 +1,11 @@
+import {prisma} from "@/lib/prisma";import {getUpload,getAsset} from "@/lib/mux";
+export async function syncVideo(video:any){
+ if(video.status==="PUBLISHED")return video;
+ try{let assetId=video.providerAssetId||"";
+ if(assetId.startsWith("upload:")){const up=await getUpload(assetId.slice(7));if(!up.asset_id)return video;assetId=up.asset_id;}
+ if(!assetId)return video;
+ const asset=await getAsset(assetId);
+ if(asset.status==="ready"&&asset.playback_ids?.[0]){const pid=asset.playback_ids[0].id;
+  return await prisma.video.update({where:{id:video.id},data:{providerAssetId:assetId,[STRIPPED] Date()}});}
+ }catch{}
+ return video;}
