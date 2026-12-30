@@ -6,6 +6,6 @@ export async function syncVideo(video:any){
  if(!assetId)return video;
  const asset=await getAsset(assetId);
  if(asset.status==="ready"&&asset.playback_ids?.[0]){const pid=asset.playback_ids[0].id;
-  return await prisma.video.update({where:{id:video.id},data:{providerAssetId:assetId,[STRIPPED] Date()}});}
+  return await prisma.video.update({where:{id:video.id},data:{providerAssetId:assetId,status:"PUBLISHED",playbackUrl:"https://stream.mux.com/"+pid+".m3u8",thumbnailUrl:"https://image.mux.com/"+pid+"/thumbnail.jpg",publishedAt:new Date()}});}
  }catch{}
  return video;}
